@@ -1,0 +1,18 @@
+'use strict';
+const assert = require('node:assert/strict');
+const { model } = require('./request');
+const p = { edge: 40, origin: 80, work: 60, dns: false, reuse: false, hit: false, apphit: false, gateway: true, failure: 'none' };
+assert.equal(model(p).total, 326);
+assert.equal(model({ ...p, hit: true }).total, 145);
+assert.equal(model({ ...p, reuse: true, hit: true }).total, 45);
+assert.equal(model({ ...p, failure: 'origin' }).total, null);
+assert.equal(model({ ...p, failure: 'origin', hit: true }).total, 145);
+assert.equal(model({ ...p, failure: 'db', apphit: true }).total, 287);
+assert.equal(model({ ...p, failure: 'tls' }).total, null);
+assert.equal(model({ ...p, failure: 'tls', reuse: true }).total, 226);
+assert.equal(model({ ...p, dns: true, failure: 'dns' }).total, 306);
+assert.ok(!model({ ...p, gateway: false }).path.includes(7));
+assert.ok(model(p).rows.some(r => r[0] === 'Edge → origin round trip'));
+console.log('Request path claims passed');
+assert.throws(() => model({ ...p, edge: -1 }));
+assert.throws(() => model({ ...p, failure: 'unknown' }));

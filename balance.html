@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Capacity and failure · Systems.</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme-init.js"></script>
+<script defer src="common.js"></script>
+<script defer src="builder.js"></script>
+<script defer src="capacity.js"></script>
+<script defer src="diagram.js"></script>
+<script defer src="capacity-ui.js"></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="index.html">systems.</a>
+<nav aria-label="Main navigation"><a href="index.html#explore">Lessons</a><a href="builder.html">Studio</a><button id="theme" aria-label="Dark theme" aria-pressed="false">Theme</button>
+</nav>
+</header>
+<main id="main">
+<article class="lesson"><a href="index.html#explore" class="muted">← All lessons</a>
+<p class="eyebrow">02 / Capacity · Field guide</p>
+<h1>One machine is not enough.</h1>
+<p class="intro">The storefront receives 2,400 requests a second. Three identical servers can each handle 1,000. One fails. The load balancer is healthy. Is the service?</p>
+<nav class="jump" aria-label="Chapter sections"><a href="#explore">Explore</a><a href="#experiment">Experiment</a><a href="#decisions">Decide</a><a href="#reflect">Reflect</a>
+</nav>
+<h2 id="explore">Routing is not capacity.</h2>
+<p>A load balancer separates the service address from individual backends. Health checks remove failed instances from the routing set. They cannot create processing capacity. With three servers the average load is 800 requests per second; after losing one, it is 1,200 per survivor. Each still handles at most 1,000.</p>
+<section class="lab" id="experiment"><span class="eyebrow">Experiment 02 · Capacity</span>
+<h2>Can you survive a failure?</h2>
+<p>Predict the outcome before trying it. The initial configuration has enough capacity in normal operation, but not after losing one server.</p>
+<div class="prediction" role="group" aria-label="Predict the result after one failure"><button data-predict="all">All succeed</button><button data-predict="some">Some fail</button><button data-predict="none">All fail</button>
+</div>
+<div id="capacityDiagram">
+</div>
+<p class="fine">Node values: incoming / admitted per second.</p>
+<div class="result-strip">
+<div><small>Served / sec</small><strong id="served"></strong>
+</div>
+<div><small>Excess / sec</small><strong id="lost"></strong>
+</div>
+<div><small>Available / sec</small><strong id="available"></strong>
+</div>
+</div>
+<div class="controls"><label for="a">Requests / sec <output aria-live="off" id="aout"></output><input id="a" type="range" min="200" max="10000" step="200" value="2400"></label><label for="b">Servers <output aria-live="off" id="bout"></output><input id="b" type="range" min="1" max="10" value="3"></label><label for="c">Offline <output aria-live="off" id="cout"></output><input id="c" type="range" min="0" max="3" value="0"></label>
+</div><label class="switch"><input id="health" type="checkbox" checked> Instant health-aware routing</label>
+<p id="predictionFeedback" role="status" class="muted">
+</p>
+<p id="explanation">
+</p>
+<details><summary>Model assumptions</summary>
+<p>Each server has 1,000 req/s capacity. Equal integer distribution, immediate health detection when enabled, nonbinding load balancer and database capacity, no queues or retries. Excess demand is unserved in this model, not a measured HTTP error rate. The same capacity solver powers Studio.</p>
+</details>
+</section>
+<h2 id="decisions">Decisions, not definitions.</h2>
+<h3>How much headroom?</h3>
+<p>For N identical servers with capacity C, surviving one failure requires demand no greater than (N − 1) × C, assuming equal distribution. At 2,400 req/s, four 1,000 req/s servers provide 3,000 after a failure. More headroom costs money but reduces overload risk.</p>
+<h3>Which routing policy?</h3>
+<p>Round robin distributes request counts, not work. Least-connections may help when request durations differ; neither eliminates hot keys or a slow dependency. Real health checks have detection and recovery delays. Load balancers themselves need redundancy.</p>
+<h2 id="reflect">Transfer the idea.</h2>
+<p>Traffic doubles to 4,800 requests/s. How many identical servers do you need to survive losing two?</p>
+<details><summary>Reveal the reasoning</summary>
+<p>Seven. Five survivors provide 5,000 req/s; with six servers, losing two leaves only 4,000. This assumes the load balancer and downstream services can support that demand.</p>
+</details>
+<h2>Read further.</h2>
+<p><a href="https://sre.google/sre-book/handling-overload/">Google SRE: Handling overload</a> · <a href="https://sre.google/sre-book/load-balancing-datacenter/">Load balancing in the datacenter</a>
+</p>
+<p><button id="done" data-lesson="balance">Mark lesson complete</button> <a class="cta secondary" href="builder.html?scenario=capacity">Open in Studio</a> <a class="cta" href="failure.html">Next lesson →</a>
+</p>
+</article>
+</main>
+<footer>Systems. · No accounts. No tracking. <a href="privacy.html">Privacy</a>
+</footer>
+</body>
+</html>

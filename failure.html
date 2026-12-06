@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>When retries make things worse · Systems.</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme-init.js"></script>
+<script defer src="common.js"></script>
+<script defer src="failure.js"></script>
+<script defer src="failure-ui.js"></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="index.html">systems.</a>
+<nav aria-label="Main navigation"><a href="index.html#explore">Lessons</a><a href="builder.html">Studio</a><button id="theme" aria-label="Dark theme" aria-pressed="false">Theme</button>
+</nav>
+</header>
+<main id="main">
+<article class="lesson"><span class="eyebrow">03 / Recovery · Field guide</span>
+<h1>When retries make things worse.</h1>
+<p class="intro">A dependency slows down. Your clients retry. Suddenly, recovery becomes harder than the original failure.</p>
+<p>Retries are useful for transient failures, but they create additional demand. If demand already exceeds capacity, immediate retries can sustain an overload even after the dependency recovers.</p>
+<section class="lab"><span class="eyebrow">Experiment · 30 seconds</span>
+<h2>Watch the feedback loop.</h2>
+<p>Will more retries help a shop recover from a slow dependency? Make a prediction before changing the controls.</p>
+<div class="result-strip single">
+<div><small>Timely completions / 30 sec</small><strong id="totalGoodput"></strong>
+<p id="result">
+</p>
+</div>
+</div>
+<div class="controls"><label>New requests / second <output aria-live="off" id="trafficOut"></output><input id="traffic" type="range" min="100" max="1500" step="100" value="800"></label><label>Healthy capacity / second <output aria-live="off" id="capacityOut"></output><input id="capacity" type="range" min="200" max="2000" step="100" value="1000"></label><label>Retry budget / new traffic <output aria-live="off" id="retriesOut"></output><input id="retries" type="range" min="0" max="100" step="10" value="100"></label>
+</div><label class="switch"><input id="outage" type="checkbox" checked> Impair dependency during seconds 5–11</label><label class="switch"><input id="breaker" type="checkbox"> Enable circuit breaker (with recovery probes)</label><svg id="plot" viewBox="0 0 640 260" role="img" aria-label="Attempt demand and unique timely completions over thirty seconds"></svg>
+<p class="muted">Solid green: unique timely completions · dotted: attempt demand · dashed amber: baseline without retries or breaker · shaded: impairment (seconds 5–11), when enabled.</p>
+<p id="wasted" class="muted">
+</p>
+<details><summary>Inspect numerical results</summary>
+<div class="table-scroll">
+<table>
+<thead>
+<tr><th>Second</th><th>Demand</th><th>Goodput</th><th>Wasted</th><th>Queued</th><th>Breaker</th>
+</tr>
+</thead>
+<tbody id="rows">
+</tbody>
+</table>
+</div>
+</details><button id="reset">Reset experiment</button>
+</section>
+<h2>Think like an engineer.</h2>
+<p>Predict which policy recovers fastest. Try disabling the impairment to compare a healthy system. Compare the no-retry baseline with a 100% retry budget, then lower the budget and enable the breaker. In this FIFO model, clients time out while old work remains queued. Rejecting work can let that backlog drain, but also rejects fresh requests. Change capacity and traffic to see when protection helps or hurts.</p>
+<h2>Production trade-offs</h2>
+<p>Use bounded retry budgets, exponential backoff with jitter, deadlines and idempotency where appropriate. Circuit breakers need careful thresholds and recovery probes. Avoid retrying at every layer.</p>
+<details><summary>Model assumptions</summary>
+<p>One-second steps, FIFO queue bounded to four seconds of healthy capacity, impairment to 20% during seconds 5–11. Each attempt must finish within its submission tick; old queued work still consumes capacity. Each request has a three-tick deadline and at most two retries. Only accepted timed-out requests retry next tick, bounded by a fraction of new traffic; overflow and breaker rejections fail fast. New arrivals precede retries. Breaker opens for two ticks after two ticks above 20% errors and then admits a 10%-capacity probe batch; it closes if probe errors are at most 20%. Goodput counts unique timely completions, not processed attempts. These are illustrative policy assumptions, not real service-time measurements or availability guarantees.</p>
+</details>
+<p><a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">Further reading: AWS Builders’ Library — retries and backoff</a>
+</p>
+<p><button id="done" data-lesson="failure">Mark lesson complete</button> <a class="cta secondary" href="index.html#explore">All lessons →</a>
+</p>
+</article>
+</main>
+<footer>Systems. · No accounts. No tracking. <a href="privacy.html">Privacy</a>
+</footer>
+</body>
+</html>

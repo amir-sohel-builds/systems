@@ -1,0 +1,7 @@
+{
+  "name": "systems",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "scripts": { "test": "node --test *.test.js" },
+  "engines": { "node": ">=22" }
+}
