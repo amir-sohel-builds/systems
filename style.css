@@ -562,48 +562,85 @@ button:hover:not(:disabled){
   max-width:100%;
   overflow:auto;
   border:1px solid var(--line);
-  border-radius:8px;
-  background:var(--surface);
+  border-radius:14px;
+  background:var(--node);
   margin:16px 0}
 .system-graph{
   display:block;
   width:100%;
-  min-width:480px;
+  min-width:0;
   margin:0}
-.edge-flow,.edge-idle{
+/* Diagrams: color carries meaning. Blue entry, green compute, violet cache, amber data, red failure. */
+:root{
+  --t-edge:#3b5bcc;--t-edge-bg:#eef1fb;
+  --t-compute:#2e7a50;--t-compute-bg:#e9f4ee;
+  --t-cache:#6b46c1;--t-cache-bg:#f1ecfa;
+  --t-data:#a35a0c;--t-data-bg:#fcf0e2;
+  --t-down:#b03224;--t-down-bg:#fbeae7;
+  --ok:#24663f;--ok-bg:#dcefe3;
+  --warn:#8a4f00;--warn-bg:#fbe6c4;
+  --bad:#a42b1f;--bad-bg:#f7d6d0;
+  --dot:#242520}
+[data-theme=dark]{
+  --t-edge:#9db1f5;--t-edge-bg:#1e2540;
+  --t-compute:#7fc79b;--t-compute-bg:#17291f;
+  --t-cache:#b9a2f0;--t-cache-bg:#2a2240;
+  --t-data:#e7a964;--t-data-bg:#33261a;
+  --t-down:#f08a7b;--t-down-bg:#3a1e1a;
+  --ok:#8fd6a8;--ok-bg:#1f3527;
+  --warn:#f0c070;--warn-bg:#3a2c12;
+  --bad:#f4a194;--bad-bg:#3d1f1b;
+  --dot:#eeeee6}
+.edge-flow,.edge-idle,.edge-dead{
   fill:none;
-  stroke:var(--flow)}
+  stroke:var(--ink)}
 .edge-idle{
   stroke:var(--control);
   stroke-dasharray:4 5}
-.graph-node rect{
+.edge-dead{
+  stroke:var(--t-down);
+  stroke-dasharray:5 5}
+.arrow-flow{fill:var(--ink)}
+.arrow-idle{fill:var(--control)}
+.edge-chip{
   fill:var(--node);
   stroke:var(--control);
-  stroke-width:1.25}
-.graph-node text{
+  stroke-width:1}
+.edge-chip.dead{stroke:var(--t-down)}
+.edge-label{
   fill:var(--ink);
-  font-size:10px}
-.graph-node .node-name{
-  font-size:11px;
-  font-weight:650}
-.graph-node .node-status{
-  fill:var(--muted)}
-.tier-tick{
-  stroke:var(--flow);
-  stroke-width:2}
-.graph-node.offline rect,.graph-node.disconnected rect{
-  stroke:var(--failure);
-  stroke-dasharray:4 3}
-.graph-node.saturated rect{
-  stroke:var(--saturation);
-  stroke-width:2}
-.graph-node.offline .node-status,.graph-node.disconnected .node-status{
-  fill:var(--failure)}
-.graph-node.saturated .node-status{
-  fill:var(--saturation)}
-.graph-node.selected rect{
-  stroke:var(--flow);
-  stroke-width:3}
+  font:650 12px ui-monospace,SFMono-Regular,Menlo,monospace}
+.edge-label.dead{fill:var(--bad)}
+.request-dot{fill:var(--dot)}
+.spill-dot{fill:var(--t-down)}
+.graph-node .node-tile{stroke-width:1.4}
+.tier-edge .node-tile{fill:var(--t-edge-bg);stroke:var(--t-edge)}
+.tier-edge .node-icon{stroke:var(--t-edge)}
+.tier-compute .node-tile{fill:var(--t-compute-bg);stroke:var(--t-compute)}
+.tier-compute .node-icon{stroke:var(--t-compute)}
+.tier-cache .node-tile{fill:var(--t-cache-bg);stroke:var(--t-cache)}
+.tier-cache .node-icon{stroke:var(--t-cache)}
+.tier-data .node-tile{fill:var(--t-data-bg);stroke:var(--t-data)}
+.tier-data .node-icon{stroke:var(--t-data)}
+.tier-down .node-tile{fill:var(--t-down-bg);stroke:var(--t-down);stroke-dasharray:6 4}
+.tier-down .node-icon{stroke:var(--t-down)}
+.node-hatch{fill:var(--t-down);opacity:.06}
+.node-icon{
+  fill:none;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round}
+.graph-node text{fill:var(--ink)}
+.graph-node .node-name{font-size:14px;font-weight:650}
+.graph-node .node-number{font:700 18px ui-monospace,SFMono-Regular,Menlo,monospace}
+.graph-node .node-unit{font-size:12px;font-weight:500;fill:var(--muted)}
+.graph-node .node-pill{fill:var(--ok-bg)}
+.graph-node .node-status{font-size:10.5px;font-weight:650;fill:var(--ok)}
+.graph-node.at-limit .node-pill{fill:var(--warn-bg)}
+.graph-node.at-limit .node-status{fill:var(--warn)}
+.graph-node.offline .node-pill,.graph-node.disconnected .node-pill{fill:var(--bad-bg)}
+.graph-node.offline .node-status,.graph-node.disconnected .node-status{fill:var(--bad)}
+.graph-node.selected .node-tile{stroke-width:3.5}
 .graph-node.selectable{
   cursor:pointer}
 .builder{
@@ -692,10 +729,8 @@ header,main,footer{
   bottom:8px}
 .chapter{
   grid-template-columns:28px 1fr 16px}
-.system-graph{
-  min-width:440px}
-.hero-lab .system-graph{
-  min-width:440px}
+.system-graph,.hero-lab .system-graph{
+  min-width:0}
 .scenario-bar{
   align-items:stretch}
 .scenario-bar select{
@@ -728,3 +763,27 @@ header,main,footer{
   min-width:0;
   width:100%}
 }
+
+/* Theme switch: an icon, the moon in light mode and the sun in dark mode. */
+#theme{
+  display:inline-grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  padding:0;
+  border-radius:50%}
+#theme svg{
+  width:20px;
+  height:20px;
+  margin:0;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round}
+#theme .sun,[data-theme=dark] #theme .moon{display:none}
+[data-theme=dark] #theme .sun{display:block}
+@media (prefers-reduced-motion:reduce){.request-dot,.spill-dot{display:none}}
+.system-graph.compact .node-name{font-size:12.5px}
+.system-graph.compact .node-number{font-size:16px}
+.system-graph.compact .edge-label{font-size:11px}
