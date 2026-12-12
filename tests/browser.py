@@ -81,7 +81,7 @@ with sync_playwright() as pw:
                     page.set_content(markup)
                     page.add_style_tag(content=(ROOT/'style.css').read_text())
                     for script in scripts:
-                        page.add_script_tag(content=(ROOT/script).read_text())
+                        page.add_script_tag(content=(ROOT/script.split("?")[0]).read_text())
                 else:
                     response = page.goto(origin+'/'+filename)
                     assert response.ok

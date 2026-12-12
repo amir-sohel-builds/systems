@@ -891,3 +891,79 @@ nav a{font-size:15px}
 .land-hero h1{font-size:clamp(56px,6.6vw,88px)}
 @media(max-width:560px){h1{font-size:58px}.brand{font-size:26px}.brand svg{width:26px;height:26px}}
 .land-hero{align-items:start}.land-hero>div:first-child{padding-top:36px}
+
+/* ---------- Layout and finish, v2 ---------- */
+:root{--gutter:max(24px,calc((100vw - 1240px)/2));--shadow:0 1px 2px rgba(20,20,15,.04),0 12px 40px -12px rgba(20,20,15,.14)}
+[data-theme=dark]{--shadow:0 1px 2px rgba(0,0,0,.3),0 16px 48px -16px rgba(0,0,0,.6)}
+/* Header: full width, sticky, blurs what scrolls under it. */
+header{max-width:none;margin:0;padding:16px var(--gutter);position:sticky;top:0;z-index:20;border-bottom:1px solid transparent;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
+header{border-bottom-color:var(--line)}
+header nav{gap:28px}
+header nav a{text-decoration:none;color:var(--muted);transition:color .15s}
+header nav a:hover,header nav a[aria-current]{color:var(--ink)}
+nav a[aria-current]{text-decoration:none;font-weight:500}
+#theme{border-color:var(--line);background:transparent}
+#theme:hover{border-color:var(--ink)}
+/* Buttons: pills with a drawn arrow that moves on hover. */
+.cta{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 22px;font-weight:500;font-size:15.5px;line-height:1;border:1px solid var(--ink);transition:transform .15s,background .15s,color .15s}
+.cta:hover{transform:translateY(-1px)}
+.cta.secondary,.cta.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.cta.secondary:hover,.cta.ghost:hover{border-color:var(--ink)}
+.arr{width:16px;height:16px;margin:0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s;flex:none}
+a:hover>.arr,a:hover .go .arr{transform:translateX(3px)}
+/* Home */
+main.home{max-width:none;padding:0}
+.home>section{padding-inline:var(--gutter)}
+.hero2{text-align:center;padding-top:clamp(56px,9vw,120px);padding-bottom:48px;display:flex;flex-direction:column;align-items:center}
+.hero2 h1{font-size:clamp(56px,8.4vw,120px);line-height:.95;margin:26px 0 22px;max-width:14ch}
+.lede{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:var(--muted);max-width:40ch;margin:0 auto}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:14px;text-decoration:none;color:var(--ink)}
+.chip span{background:var(--ink);color:var(--bg);border-radius:999px;padding:3px 10px;font:500 12px var(--mono);letter-spacing:.04em}
+.chip .arr{width:14px;height:14px}
+.showcase{display:grid;grid-template-columns:minmax(300px,.8fr) 1.2fr;gap:0;margin:28px var(--gutter) 0;padding:0!important;background:var(--panel);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);overflow:hidden}
+.show-text{padding:clamp(28px,3.4vw,48px);display:flex;flex-direction:column;gap:14px;border-right:1px solid var(--line)}
+.show-text h2{margin:0;font-size:clamp(30px,2.8vw,40px);line-height:1.05}
+.show-text p{margin:0}
+.show-text .result-strip{position:static;box-shadow:none;margin:6px 0 0}
+.show-diagram{padding:clamp(16px,2.4vw,36px);display:flex;align-items:center;background:var(--bg)}
+.show-diagram #capacityDiagram{border:0;background:transparent;width:100%;margin:0;max-height:none;overflow:visible}
+.show-controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.link-btn{border:0;background:none;padding:6px 0;color:var(--muted);text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-size:14.5px}
+.link-btn:hover{color:var(--ink)}
+.feedback{font-size:15px;color:var(--muted);min-height:3em}
+.prediction button{border-radius:999px;padding:8px 16px}
+.prediction button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.prediction button.correct{box-shadow:0 0 0 2px var(--t-compute)}
+.band2{padding-block:clamp(64px,8vw,112px) 0}
+.band-head{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
+.band-head h2{margin:0!important;font-size:clamp(36px,4.4vw,56px)!important}
+.doors{gap:20px}
+.door{padding:28px;border-radius:22px;gap:12px;min-height:300px}
+.door:hover{box-shadow:var(--shadow);border-color:var(--line);transform:translateY(-3px)}
+.door h3{font-size:30px;margin-top:10px}
+.door .go{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:15px;margin-top:6px}
+.who{margin-top:26px;align-items:center}
+.who>span{color:var(--muted);font-size:14.5px;margin-right:4px}
+.path{gap:0 24px}
+.path li{border-top-width:1px}
+.path li.done{border-top-width:2px}
+.dark-band{margin-top:clamp(72px,9vw,128px);background:#141512;color:#f1f0ea;padding-block:clamp(64px,8vw,112px)}
+.dark-band .inner{display:flex;flex-direction:column;gap:10px}
+.dark-band .eyebrow{color:#a6a89e}
+.dark-band h2{color:#f7f6f1;margin:0 0 20px!important;font-size:clamp(36px,4.4vw,56px)!important}
+.dark-band .method li{background:transparent;border-color:#34362f;color:#f1f0ea;padding:22px 18px;font-size:24px}
+.dark-band .method em{color:#8f9187}
+.cta.light{align-self:flex-start;background:#f7f6f1;color:#141512;border-color:#f7f6f1}
+.foot2{max-width:none;margin:0;padding:40px var(--gutter) 56px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;background:#141512;color:#a6a89e;border-top:1px solid #2a2c26}
+.foot2 .brand{color:#f7f6f1;font-size:26px}
+.foot2 p{margin:6px 0 0;font-size:14.5px}
+.foot2 nav{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.foot2 nav a{color:#d9d8d0;text-decoration:none;font-size:14.5px}
+.foot2 nav a:hover{color:#fff}
+@media(max-width:900px){.showcase{grid-template-columns:1fr;border-radius:22px}.show-text{border-right:0;border-bottom:1px solid var(--line)}.doors{grid-template-columns:1fr}.path,.method{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){header nav{gap:16px}.hero2 h1{font-size:56px}.actions .cta{flex:1 1 100%;justify-content:center}.showcase{margin-inline:16px}.home>section{padding-inline:18px}.dark-band .method li{font-size:20px}}
+.door .go .arr{width:16px;height:16px;stroke:currentColor;stroke-width:1.6}
+.showcase{grid-template-columns:minmax(300px,.72fr) 1.28fr}
+.show-diagram{padding:clamp(12px,1.6vw,24px)}
+@media(max-width:900px){.showcase{grid-template-columns:1fr}.show-diagram{padding:12px}}

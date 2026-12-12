@@ -21,7 +21,11 @@
         }
         if (prediction && announce === true) {
             const outcome = result.success === traffic ? 'all' : result.success === 0 ? 'none' : 'some';
-            $('predictionFeedback').textContent = (prediction === outcome ? 'Your prediction matches this run. ' : 'This run differs from your prediction. ') + `The system serves ${result.success.toLocaleString()} of ${traffic.toLocaleString()} requests/s.`;
+            const names = { all: 'All succeed', some: 'Some fail', none: 'All fail' };
+            const verdict = prediction === outcome ? `Right: ${names[outcome].toLowerCase()}. ` : `Not quite. You guessed "${names[prediction].toLowerCase()}"; the answer is "${names[outcome].toLowerCase()}". `;
+            $('predictionFeedback').textContent = verdict + (home ? `Two survivors can serve 2,000 of the 2,400 requests a second, so 400 are lost.` : `The system serves ${result.success.toLocaleString()} of ${traffic.toLocaleString()} requests/s.`);
+            if (home)
+                document.querySelectorAll('[data-predict]').forEach(x => x.classList.toggle('correct', x.dataset.predict === outcome));
         }
         else if (home && !prediction)
             $('predictionFeedback').textContent = failed ? 'Health checks redirect traffic, but the two survivors can only serve 2,000/s.' : 'All three servers are healthy. Try the failure.';
@@ -34,5 +38,22 @@
         $(id).addEventListener('input', render);
         $(id).addEventListener('change', () => render(true));
     }
+    // Homepage: Reset brings all three servers back and clears the guess.
+    const reset = $('resetHome');
+    if (reset)
+        reset.addEventListener('click', () => {
+            prediction = '';
+            $('outage').checked = false;
+            document.querySelectorAll('[data-predict]').forEach(x => { x.setAttribute('aria-pressed', 'false'); x.classList.remove('correct'); });
+            render();
+        });
+    if (home)
+        $('outage').addEventListener('change', () => {
+            if (!$('outage').checked) {
+                prediction = '';
+                document.querySelectorAll('[data-predict]').forEach(x => { x.setAttribute('aria-pressed', 'false'); x.classList.remove('correct'); });
+                render();
+            }
+        });
     render();
 })();
