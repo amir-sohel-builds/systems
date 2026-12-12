@@ -6,10 +6,11 @@ An interactive engineering handbook. Follow one storefront from a browser reques
 
 ## Explore
 
-- **One click. A world of work.** — networking, caching and latency.
-- **One machine is not enough.** — health-aware routing, capacity and failure.
-- **When retries make things worse.** — deadlines, queued work and recovery.
-- **Studio** — a drawn, editable capacity graph with failure injection.
+- **Foundations**: the building blocks, one interactive lesson each: the request path, capacity, retries and recovery.
+- **Practice**: a plan for the 45-minute design interview, an estimation calculator that shows its working, and the numbers worth knowing.
+- **Studio**: build an architecture, take parts offline and watch where the traffic goes.
+
+Coming next: system design walkthroughs (starting with a URL shortener), more foundations, and object design.
 
 ## Run locally
 
