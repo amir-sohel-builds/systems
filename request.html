@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>The journey of a request · Systems.</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme-init.js"></script>
+<script defer src="common.js"></script>
+<script defer src="request.js"></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="index.html">systems.</a>
+<nav aria-label="Main navigation"><a href="index.html#explore">Lessons</a><a href="builder.html">Studio</a><button id="theme" aria-label="Dark theme" aria-pressed="false">Theme</button>
+</nav>
+</header>
+<main id="main">
+<article class="lesson"><a href="index.html#explore" class="muted">← All lessons</a>
+<p class="eyebrow">01 / Networking · Field guide</p>
+<h1>One click.<br>A world of work.</h1>
+<p class="intro">You type a URL. A page appears. Between those two moments, independent systems cooperate across continents. Follow the journey, then change the rules.</p>
+<nav class="jump" aria-label="Chapter sections"><a href="#journey">Explore</a><a href="#lab">Experiment</a><a href="#decisions">Decide</a><a href="#check">Reflect</a>
+</nav>
+<h2 id="journey">Follow the request.</h2>
+<p>Our example is an HTTPS GET for a cacheable product page. This is one possible architecture, not a universal network path.</p>
+<section class="lab"><label for="url">Example URL (simulation only)</label>
+<div class="urlrow"><input id="url" value="https://shop.example/products/42" type="url"><button id="run">Trace request</button>
+</div>
+<p id="urlstatus" role="status" class="muted">
+</p>
+<div class="trace" id="trace" role="group" aria-label="Request stages">
+</div>
+<div class="inspector" id="inspector">
+</div><button id="next">Next stage →</button>
+</section>
+<h2 id="lab">Distance has a cost.</h2>
+<p>Every round trip adds delay. A cache hit can avoid origin work; a reused connection can avoid setup. Try each change and compare the time to first byte (TTFB).</p>
+<section class="lab">
+<p class="eyebrow">Experiment 01 · Request latency</p>
+<div class="result-strip single">
+<div><small id="resultlabel">Modeled TTFB</small><strong id="result"></strong>
+</div>
+</div>
+<div class="controls"><label>Client ↔ edge RTT <output aria-live="off" id="edgeout"></output><input id="edge" type="range" min="10" max="200" value="40"></label><label>Edge ↔ origin RTT <output aria-live="off" id="originout"></output><input id="origin" type="range" min="5" max="250" value="80"></label><label>Application work <output aria-live="off" id="workout"></output><input id="work" type="range" min="5" max="300" value="60"></label>
+</div>
+<div class="controls switches"><label><input type="checkbox" id="dns"> DNS cached</label><label><input type="checkbox" id="reuse"> Client connection reused</label><label><input type="checkbox" id="hit"> CDN cache hit</label><label><input type="checkbox" id="apphit"> Application cache hit</label><label><input type="checkbox" id="gateway" checked> API gateway present</label>
+</div><label for="failure">Inject a failure</label><select id="failure"><option value="none">None</option><option value="dns">DNS resolution fails</option><option value="tls">TLS validation fails</option><option value="waf">WAF blocks request</option><option value="origin">Origin unavailable</option><option value="db">Database unavailable</option></select>
+<div id="budget">
+</div>
+<p id="reason" class="muted">
+</p><button id="reset">Reset experiment</button>
+<details><summary>Model assumptions</summary>
+<p>HTTP/2 over TCP with TLS 1.3, no early data, serial setup, fixed 20 ms DNS miss, 5 ms edge processing, warm edge-to-origin connection, 40 ms database read, 1 ms cache miss lookup or 2 ms application cache hit. No transfer time, queuing, retries, DNS recursion variability or HTTP/3. Failure detection time is not modeled. A reused connection assumes no new DNS lookup or handshake.</p>
+</details>
+</section>
+<h2 id="decisions">Decisions, not definitions.</h2>
+<h3>Should every request reach the origin?</h3>
+<p>No. Public cacheable content may be served at the edge. Personalized responses require careful cache keys and policies; never cache private data as public content. Writes usually need origin processing.</p>
+<h3>Do we need both a gateway and a load balancer?</h3>
+<p>A load balancer distributes traffic across healthy targets. An API gateway commonly adds API-specific authentication, quotas and routing. Products can combine these roles. Add a layer only when its benefits justify latency, cost and operational complexity.</p>
+<h3>Where does TLS end?</h3>
+<p>TLS may terminate at an edge proxy or load balancer. A separate encrypted connection to the origin can protect the next hop. Encryption is not authorization: applications still enforce identity and access policies.</p>
+<h2 id="check">Think like an architect.</h2>
+<p>During an origin outage, which request can still succeed in this model?</p>
+<fieldset><legend>Choose an answer</legend><label><input type="radio" name="quiz" value="a"> A cache miss on a personalized page</label><label><input type="radio" name="quiz" value="b"> A fresh public CDN cache hit</label><label><input type="radio" name="quiz" value="c"> Every request with cached DNS</label>
+</fieldset><button id="checkanswer">Check reasoning</button>
+<p id="feedback" role="status">
+</p>
+<h2>Read the standards.</h2>
+<p><a href="https://www.rfc-editor.org/rfc/rfc1034">DNS · RFC 1034</a> · <a href="https://www.rfc-editor.org/rfc/rfc8446">TLS 1.3 · RFC 8446</a> · <a href="https://www.rfc-editor.org/rfc/rfc9110">HTTP semantics · RFC 9110</a> · <a href="https://www.rfc-editor.org/rfc/rfc9111">HTTP caching · RFC 9111</a>
+</p>
+<p><button id="done" data-lesson="request">Mark lesson complete</button> <a class="cta" href="balance.html">Next lesson →</a>
+</p>
+</article>
+</main>
+<footer>Systems. · No accounts. No tracking. <a href="privacy.html">Privacy</a>
+</footer>
+</body>
+</html>

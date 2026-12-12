@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Architecture Studio · Systems.</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme-init.js"></script>
+<script defer src="common.js"></script>
+<script defer src="builder.js"></script>
+<script defer src="capacity.js"></script>
+<script defer src="diagram.js"></script>
+<script defer src="builder-ui.js"></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="index.html">systems.</a>
+<nav aria-label="Main navigation"><a href="index.html#explore">Lessons</a><a href="builder.html">Studio</a><button id="theme" aria-label="Dark theme" aria-pressed="false">Theme</button>
+</nav>
+</header>
+<main id="main">
+<section class="hero compact"><span class="eyebrow">Studio / Capacity</span>
+<h1>Build. Break. Understand.</h1>
+<p class="intro">Follow the traffic. Find the bottleneck. Change the architecture.</p>
+</section>
+<div class="scenario-bar"><label for="scenario">Starting architecture</label><select id="scenario"><option value="capacity">Survive one server failure</option><option value="cache">Storefront with cache</option></select><button id="reset">Reset scenario</button>
+</div>
+<div class="builder">
+<section class="lab graph-panel">
+<h2>Architecture</h2><label for="traffic">Offered requests / sec <output aria-live="off" id="trafficOut"></output></label><input id="traffic" type="range" min="1000" max="30000" step="100">
+<div class="result-strip">
+<div><small>Served / sec</small><strong id="served"></strong>
+</div>
+<div><small>Unserved / sec</small><strong id="lost"></strong>
+</div>
+<div><small>Success ratio</small><strong id="success"></strong>
+</div>
+</div>
+<p id="verdict">
+</p>
+<div class="graph-scroll" id="canvas" tabindex="0" role="region" aria-label="Architecture diagram">
+</div>
+<p class="fine">Node values: incoming / admitted per second. Line width shows routed traffic. Dashed paths carry no traffic. Select a component in the inspector to edit it.</p><label class="switch"><input type="checkbox" id="health" checked> Route around offline targets</label>
+<details><summary>Manage connections</summary>
+<div id="links">
+</div>
+</details>
+</section>
+<aside class="lab editor">
+<h2>Build</h2><label for="kind">Component</label><select id="kind"><option value="lb">Load balancer</option><option value="app">Application pool</option><option value="cache">Cache</option><option value="db">Database</option></select><button id="add">Add component</button>
+<p id="limit" class="fine">
+</p>
+<h3>Connect</h3><label for="from">From</label><select id="from"></select><label for="to">To</label><select id="to"></select><button id="connect">Connect</button>
+<p id="graphError" role="status">
+</p>
+<h3>Inspect</h3><label for="componentSelect">Select component</label><select id="componentSelect"></select>
+<section id="inspect">
+<p id="selected" class="muted">
+</p>
+<div id="capacityRow"><label for="capacity">Capacity / sec</label><input id="capacity" type="number" min="0" max="100000">
+</div>
+<div id="hitRow"><label for="hit">Cache hit %</label><input id="hit" type="number" min="0" max="100">
+</div><label class="switch"><input id="offline" type="checkbox"> Simulate outage</label><button id="remove">Remove component</button>
+</section>
+</aside>
+</div>
+<section class="lesson">
+<h2>Understand the model.</h2>
+<p>Read-only, equal integer routing, instant health detection, no capacity-aware weights, queues, writes, retries, latency or replication. Cache hits terminate successfully; misses or an offline cache bypass to data targets. One cache per app, shared caches require consistent fallback targets. Additional databases represent independent capacity, not automatic replication. The success ratio measures modeled throughput, not availability.</p>
+</section>
+</main>
+<footer>Systems. · No accounts. No tracking. <a href="privacy.html">Privacy</a>
+</footer>
+</body>
+</html>

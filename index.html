@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Complex systems. Simple thinking. · Systems.</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme-init.js"></script>
+<script defer src="common.js"></script>
+<script defer src="builder.js"></script>
+<script defer src="capacity.js"></script>
+<script defer src="diagram.js"></script>
+<script defer src="capacity-ui.js"></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="index.html">systems.</a>
+<nav aria-label="Main navigation"><a href="index.html#explore">Lessons</a><a href="builder.html">Studio</a><button id="theme" aria-label="Dark theme" aria-pressed="false">Theme</button>
+</nav>
+</header>
+<main id="main">
+<section class="hero home-hero">
+<div><span class="eyebrow">An interactive engineering handbook</span>
+<h1>Complex systems.<br>Simple thinking.</h1>
+<p class="intro">Understand how software systems work, why they fail, and what to do about it.</p><a class="cta" href="request.html">Follow your first request →</a>
+</div>
+<section class="lab hero-lab" aria-labelledby="home-question"><span class="eyebrow">A thought experiment / 01</span>
+<h2 id="home-question">One server goes offline. What happens next?</h2>
+<p class="muted">A storefront gets 2,400 requests every second. Three servers can each handle 1,000.</p>
+<div class="prediction" role="group" aria-label="Predict the result"><button type="button" data-predict="all">All succeed</button><button type="button" data-predict="some">Some fail</button><button type="button" data-predict="none">All fail</button>
+</div>
+<div id="capacityDiagram" tabindex="0" role="region" aria-label="System diagram">
+</div>
+<p class="fine">Node values: incoming / admitted per second.</p>
+<div class="result-strip">
+<div><small>Served / sec</small><strong id="served"></strong>
+</div>
+<div><small>Excess / sec</small><strong id="lost"></strong>
+</div>
+</div><label class="switch"><input type="checkbox" id="outage"> Take one server offline</label>
+<p id="predictionFeedback" role="status" class="muted">Try the failure, or make a prediction.</p>
+<p class="fine">Instant health detection, equal routing, no queues or retries.</p>
+</section>
+</section>
+<section id="explore"><span class="eyebrow">Collection 01 · The storefront</span>
+<h2>Follow one system.</h2>
+<div class="lesson-path"><a class="chapter" href="request.html"><span class="chapter-number">01</span>
+<div>
+<h3>One click. A world of work.</h3>
+<p>Networking · Follow a request from browser to data.</p>
+</div><span aria-hidden="true">↗</span></a><a class="chapter" href="balance.html"><span class="chapter-number">02</span>
+<div>
+<h3>One machine is not enough.</h3>
+<p>Capacity · Discover the limits of healthy routing.</p>
+</div><span aria-hidden="true">↗</span></a><a class="chapter" href="failure.html"><span class="chapter-number">03</span>
+<div>
+<h3>When retries make things worse.</h3>
+<p>Recovery · Understand timeouts and overload.</p>
+</div><span aria-hidden="true">↗</span></a>
+</div>
+</section>
+<section class="studio-entry"><span class="eyebrow">Studio</span>
+<h2>Make the architecture your own.</h2>
+<p>Connect components, inject failures and inspect the constraints. An editable, read-only capacity model, not a production emulator.</p><a class="cta secondary" href="builder.html">Open Studio →</a>
+</section>
+</main>
+<footer>Systems. · No accounts. No tracking. <a href="privacy.html">Privacy</a>
+</footer>
+</body>
+</html>
