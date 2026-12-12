@@ -39,3 +39,17 @@ for (const link of document.querySelectorAll('.chapter')) {
         link.querySelector('div').append(tag);
     }
 }
+
+// Lessons: underline the section in view in the sticky section bar.
+const jumpLinks = [...document.querySelectorAll('.lesson .jump a')];
+if (jumpLinks.length && 'IntersectionObserver' in window) {
+    const byId = new Map(jumpLinks.map(a => [a.getAttribute('href').slice(1), a]));
+    const io = new IntersectionObserver(entries => {
+        for (const e of entries)
+            if (e.isIntersecting) {
+                jumpLinks.forEach(a => a.classList.remove('on'));
+                byId.get(e.target.id)?.classList.add('on');
+            }
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    byId.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+}

@@ -976,3 +976,87 @@ main.home{max-width:none;padding:0}
 .hero-seed .s{transform-box:fill-box;transform-origin:center;animation:seed-in .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
 @keyframes seed-in{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.hero-seed .s{animation:none}}
+
+/* ---------- Every page, v3 ---------- */
+/* Controls */
+button{border-radius:999px;padding:10px 18px;font-weight:500;font-size:15px;line-height:1.1;border:1px solid var(--line);background:var(--panel);color:var(--ink);transition:border-color .15s,background .15s,transform .15s}
+button:hover{border-color:var(--ink)}
+button:active{transform:translateY(1px)}
+#done{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select,input[type=number],input[type=url],input[type=text],input[type=search]{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 14px;font:15px var(--sans);transition:border-color .15s,box-shadow .15s}
+select:hover,input[type=number]:hover,input[type=url]:hover{border-color:var(--control)}
+select:focus,input[type=number]:focus,input[type=url]:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 10%,transparent)}
+input[type=checkbox],input[type=radio]{accent-color:var(--ink);width:18px;height:18px;margin:0}
+input[type=range]{accent-color:var(--ink)}
+label.switch{display:inline-flex;align-items:center;gap:10px}
+/* Panels: the same depth and corners as the homepage showcase. */
+.lab{border-radius:24px;padding:clamp(22px,3vw,36px);box-shadow:var(--shadow);border-color:var(--line);margin:28px 0 40px}
+.result-strip{border-radius:16px;border:0;background:var(--bg)}
+details{border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:500;list-style-position:outside}
+/* Page openings */
+main:not(.home){max-width:1240px;padding-inline:var(--gutter);margin:0 auto}
+article.lesson{max-width:760px;margin:0 auto;padding-top:clamp(28px,5vw,64px)}
+.crumb{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);text-decoration:none;padding:6px 14px 6px 10px;border:1px solid var(--line);border-radius:999px;margin-bottom:22px}
+.crumb:hover{color:var(--ink);border-color:var(--ink)}
+a:hover>.arr.back{transform:translateX(-3px)}
+.lesson h1{margin:14px 0 22px}
+.lesson h2{margin:72px 0 14px}
+.lesson>p,.lesson>ul{font-size:17px;line-height:1.75}
+/* Section links stay in view while you read. */
+.lesson .jump{position:sticky;top:73px;z-index:10;display:flex;gap:4px;width:max-content;max-width:100%;overflow-x:auto;padding:5px;margin:28px 0 8px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.lesson .jump a{padding:7px 16px;border-radius:999px;text-decoration:none;font-size:14.5px;color:var(--muted);white-space:nowrap}
+.lesson .jump a:hover,.lesson .jump a.on{background:var(--ink);color:var(--bg)}
+/* Decide: questions as cards. */
+.qa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0 8px}
+.qa{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--panel)}
+.qa h3{margin:0 0 10px;font-size:22px;line-height:1.15}
+.qa p{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
+/* Quiz: answers as selectable cards. */
+fieldset{border:0;padding:0;margin:18px 0;display:grid;gap:10px}
+fieldset legend{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+fieldset label{display:flex;align-items:center;gap:12px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);cursor:pointer;transition:border-color .15s}
+fieldset label:hover{border-color:var(--control)}
+fieldset label:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+#feedback,#reflection{font-size:16px}
+/* Ending a lesson: mark it done, and one clear next step. */
+.lesson-end{display:grid;gap:16px;margin:72px 0 24px;padding-top:32px;border-top:1px solid var(--line)}
+.end-actions{display:flex;gap:10px;flex-wrap:wrap}
+.next-card{display:flex;flex-direction:column;gap:8px;padding:28px;border-radius:22px;background:var(--ink);color:var(--bg);text-decoration:none;transition:transform .2s}
+.next-card:hover{transform:translateY(-2px)}
+.next-card .eyebrow{color:color-mix(in srgb,var(--bg) 65%,transparent)}
+.next-card b{font:400 clamp(30px,3.4vw,40px)/1.05 var(--serif);letter-spacing:-.01em}
+.next-card .desc{color:color-mix(in srgb,var(--bg) 75%,transparent);font-size:15.5px;max-width:52ch}
+.next-card .go{display:inline-flex;align-items:center;gap:6px;font-weight:500;margin-top:8px}
+/* Foundations index */
+.lesson-path .chapter{border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin-bottom:12px;background:var(--panel);transition:transform .15s,box-shadow .15s}
+.lesson-path .chapter:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.lesson-path .chapter-number{font:400 34px var(--serif);color:var(--muted)}
+.lesson-path .chapter h3{font-size:28px}
+.soon{margin:28px 0}
+.soon ul{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.soon li{border:1px dashed var(--control);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--muted)}
+/* Studio and Practice */
+.builder{gap:20px}
+.builder .lab{margin:0}
+.presets button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.stage{border-radius:12px;text-align:left;font-size:14px}
+.stage.active{border-color:var(--ink)}
+.stage[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* Footer on every page */
+footer.foot2{margin-top:clamp(72px,9vw,120px)}
+.home+footer.foot2,main.home~footer.foot2{margin-top:0}
+.lesson>p.eyebrow{font-size:11px;line-height:1.4}
+.lesson>p.intro{font-size:19px;line-height:1.6;color:var(--muted)}
+.stage{border-color:var(--line)!important;background:var(--panel);font-weight:400}
+.stage.active{border-color:var(--control)!important}
+.stage.skipped{opacity:.45;border-style:dashed!important}
+.stage[aria-pressed=true]{background:var(--ink)!important;color:var(--bg);border-color:var(--ink)!important;opacity:1}
+.lesson-path .chapter>.arr{width:20px;height:20px}
+.scenario-bar{margin-bottom:22px}
+/* On wide screens, experiments get more room than the reading column. */
+@media(min-width:1100px){.lesson .lab{margin-inline:-100px}}
+.lesson .lab h2{margin-top:8px}
+summary{list-style-position:inside}
+@media(max-width:650px){.result-strip,.lesson .lab .result-strip{position:static;box-shadow:none}}
+.stage.skipped{opacity:1;color:var(--muted);border-style:dashed!important;background:transparent}
