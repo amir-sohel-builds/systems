@@ -37,7 +37,10 @@ def interact(page, filename):
     elif filename == 'failure.html':
         assert page.locator('#totalGoodput').inner_text() == '4,200'
         page.locator('#breaker').check()
-        assert page.locator('#totalGoodput').inner_text() == '17,900'
+        assert page.locator('#totalGoodput').inner_text() == '10,200'
+        page.locator('#breaker').uncheck()
+        page.locator('#dropExpired').check()
+        assert page.locator('#totalGoodput').inner_text() == '20,200'
         page.locator('#outage').uncheck()
         assert page.locator('#totalGoodput').inner_text() == '24,000'
     elif filename == 'builder.html':
