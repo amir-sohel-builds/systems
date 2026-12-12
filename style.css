@@ -967,3 +967,12 @@ main.home{max-width:none;padding:0}
 .showcase{grid-template-columns:minmax(300px,.72fr) 1.28fr}
 .show-diagram{padding:clamp(12px,1.6vw,24px)}
 @media(max-width:900px){.showcase{grid-template-columns:1fr}.show-diagram{padding:12px}}
+/* Seed mark */
+.brand{gap:10px}
+.seed-mark{width:28px;height:28px;margin:0;flex:none}
+.foot2 .seed-mark{width:26px;height:26px}
+.foot2 .brand{display:inline-flex;align-items:center;gap:10px}
+.hero-seed{width:88px;height:88px;margin:0 0 26px}
+.hero-seed .s{transform-box:fill-box;transform-origin:center;animation:seed-in .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes seed-in{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.hero-seed .s{animation:none}}

@@ -6,3 +6,5 @@ for (const link of document.querySelectorAll('[data-step]')) {
         link.querySelector('i').textContent += ' · done';
     }
 }
+// The hero seed grows in the order the rule places the seeds: centre first, spiralling out.
+document.querySelectorAll('.hero-seed .s').forEach((c, i) => c.style.setProperty('--d', (i * 0.011).toFixed(3) + 's'));
