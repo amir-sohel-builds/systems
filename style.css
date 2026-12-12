@@ -398,7 +398,7 @@ h2{
 button,input[type=url],input[type=search],input[type=number],select,#search{
   border-color:var(--control)}
 
-select:focus-visible,summary:focus-visible{
+select:focus-visible,summary:focus-visible,[role=region]:focus-visible{
   outline:3px solid var(--accent);
   outline-offset:3px}
 
