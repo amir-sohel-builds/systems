@@ -905,7 +905,7 @@ nav a[aria-current]{text-decoration:none;font-weight:500}
 #theme{border-color:var(--line);background:transparent}
 #theme:hover{border-color:var(--ink)}
 /* Buttons: pills with a drawn arrow that moves on hover. */
-.cta{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 22px;font-weight:500;font-size:15.5px;line-height:1;border:1px solid var(--ink);transition:transform .15s,background .15s,color .15s}
+.cta{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 22px;font-weight:500;font-size:15.5px;line-height:1;border:1px solid var(--ink);transition:transform .15s,border-color .15s}
 .cta:hover{transform:translateY(-1px)}
 .cta.secondary,.cta.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .cta.secondary:hover,.cta.ghost:hover{border-color:var(--ink)}
@@ -979,7 +979,7 @@ main.home{max-width:none;padding:0}
 
 /* ---------- Every page, v3 ---------- */
 /* Controls */
-button{border-radius:999px;padding:10px 18px;font-weight:500;font-size:15px;line-height:1.1;border:1px solid var(--line);background:var(--panel);color:var(--ink);transition:border-color .15s,background .15s,transform .15s}
+button{border-radius:999px;padding:10px 18px;font-weight:500;font-size:15px;line-height:1.1;border:1px solid var(--line);background:var(--panel);color:var(--ink);transition:border-color .15s,transform .15s}
 button:hover{border-color:var(--ink)}
 button:active{transform:translateY(1px)}
 #done{background:var(--ink);color:var(--bg);border-color:var(--ink)}
