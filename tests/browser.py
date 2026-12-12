@@ -88,6 +88,9 @@ with sync_playwright() as pw:
                 assert page.locator('html').get_attribute('data-theme') == theme
                 interact(page, filename)
                 assert not errors, (filename, errors)
+                if not args.fixture:
+                    page.evaluate('document.fonts.ready')
+                    assert page.evaluate("document.fonts.check('16px Geist') && document.fonts.check('40px \"Instrument Serif\"')"), (filename, 'fonts did not load')
                 assert not external, (filename, external)
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), (filename,width,theme)
                 if args.axe:

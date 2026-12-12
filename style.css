@@ -1,3 +1,9 @@
+/* Type: Instrument Serif for headings, Geist for text, Geist Mono for numbers. Self-hosted, SIL Open Font License (see fonts/). */
+@font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root{--sans:Geist,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--serif:"Instrument Serif",Georgia,serif}
 *{
   box-sizing:border-box}
  :root{
@@ -19,7 +25,7 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--ink);
-  font:16px/1.7 system-ui,sans-serif}
+  font:16px/1.7 var(--sans)}
 a{
   color:inherit}
 header,main,footer{
@@ -497,7 +503,7 @@ h3{
   align-items:center;
   gap:12px}
 .chapter-number,.fine,output,.result-strip strong,.node-number{
-  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-family:var(--mono);
   font-variant-numeric:tabular-nums}
 .chapter-number{
   font-size:13px;
@@ -609,7 +615,7 @@ button:hover:not(:disabled){
 .edge-chip.dead{stroke:var(--t-down)}
 .edge-label{
   fill:var(--ink);
-  font:650 12px ui-monospace,SFMono-Regular,Menlo,monospace}
+  font:650 12px var(--mono)}
 .edge-label.dead{fill:var(--bad)}
 .request-dot{fill:var(--dot)}
 .spill-dot{fill:var(--t-down)}
@@ -632,7 +638,7 @@ button:hover:not(:disabled){
   stroke-linejoin:round}
 .graph-node text{fill:var(--ink)}
 .graph-node .node-name{font-size:14px;font-weight:650}
-.graph-node .node-number{font:700 18px ui-monospace,SFMono-Regular,Menlo,monospace}
+.graph-node .node-number{font:700 18px var(--mono)}
 .graph-node .node-unit{font-size:12px;font-weight:500;fill:var(--muted)}
 .graph-node .node-pill{fill:var(--ok-bg)}
 .graph-node .node-status{font-size:10.5px;font-weight:650;fill:var(--ok)}
@@ -792,12 +798,12 @@ header,main,footer{
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .warning-text{color:var(--bad);margin:0;min-height:0}
 .timebar{display:flex;gap:4px;margin:24px 0 18px}
-.timebar span{flex:var(--m,1) 1 0;min-width:0;background:var(--ink);color:var(--bg);border-radius:6px;padding:6px 8px;font:600 11.5px ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timebar span{flex:var(--m,1) 1 0;min-width:0;background:var(--ink);color:var(--bg);border-radius:6px;padding:6px 8px;font:600 11.5px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .timebar span:nth-child(5){background:var(--t-compute)}
 [data-theme=dark] .timebar span:nth-child(5){color:#10170f}
 .timeline{list-style:none;padding:0;margin:0 0 40px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px 24px}
 .timeline li{border-top:1px solid var(--line);padding-top:12px;min-width:0}
-.timeline .mins{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.timeline .mins{font:600 12px var(--mono);color:var(--muted)}
 .timeline b{display:block;font-size:15.5px;margin:4px 0}
 .timeline p{font-size:14px;line-height:1.5;margin:0 0 8px;color:var(--muted)}
 .timeline .ask{color:var(--ink)}
@@ -805,12 +811,12 @@ header,main,footer{
 .presets button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .calc-inputs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 16px}
 .calc-inputs label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--muted)}
-.calc-inputs input{width:100%;padding:8px 10px;border:1px solid var(--control);border-radius:6px;background:var(--bg);color:var(--ink);font:15px ui-monospace,SFMono-Regular,Menlo,monospace}
+.calc-inputs input{width:100%;padding:8px 10px;border:1px solid var(--control);border-radius:6px;background:var(--bg);color:var(--ink);font:15px var(--mono)}
 .calc-strip{grid-template-columns:repeat(3,1fr);margin:20px 0 8px}
 table.working,table.latency{width:100%;border-collapse:collapse;font-size:14.5px}
 table.working th,table.working td,table.latency th,table.latency td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
-table.working td:nth-child(2){font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
-table.working td:nth-child(3),table.latency td:nth-child(3){font:600 14px ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}
+table.working td:nth-child(2){font:13.5px var(--mono);color:var(--muted)}
+table.working td:nth-child(3),table.latency td:nth-child(3){font:600 14px var(--mono);white-space:nowrap}
 table.latency th[scope=row]{font-weight:500}
 table.latency td:nth-child(2){width:45%}
 .logbar{display:block;height:10px;border-radius:5px;background:var(--t-data);width:var(--w,0%);opacity:.85}
@@ -836,7 +842,7 @@ section.band h2{margin:6px 0 0;font-size:30px;letter-spacing:-.03em}
 .door svg{width:30px;height:30px;margin:0;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .door h3{margin:4px 0 0;font-size:19px;letter-spacing:-.01em}
 .door p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
-.door .meta{margin-top:auto;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);padding-top:10px;border-top:1px solid var(--line)}
+.door .meta{margin-top:auto;font:12.5px var(--mono);color:var(--muted);padding-top:10px;border-top:1px solid var(--line)}
 .d1 svg{stroke:var(--t-edge)}.d2 svg{stroke:var(--t-compute)}.d4 svg{stroke:var(--t-data)}
 .path{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 0}
 .path li{border-top:2px solid var(--line)}
@@ -845,14 +851,43 @@ section.band h2{margin:6px 0 0;font-size:30px;letter-spacing:-.03em}
 .path a:hover b{text-decoration:underline}
 .path b{display:block;font-size:15px;margin-top:8px}
 .path span{font-size:13.5px;color:var(--muted)}
-.path i{font-style:normal;font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.path i{font-style:normal;font:12px var(--mono);color:var(--muted)}
 .method{list-style:none;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:18px 0 20px}
 .method li{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel);font-size:14px}
-.method em{font-style:normal;display:block;font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
-.mono{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);white-space:nowrap}
+.method em{font-style:normal;display:block;font:600 12px var(--mono);color:var(--muted)}
+.mono{font:12.5px var(--mono);color:var(--muted);white-space:nowrap}
 nav a[aria-current]{font-weight:650;text-decoration:underline;text-underline-offset:6px}
 @media(max-width:900px){.land-hero{grid-template-columns:1fr}.doors{grid-template-columns:1fr}.path,.method{grid-template-columns:1fr 1fr}}
 .result-strip.calc-strip{position:static;box-shadow:none}
 .land-hero .result-strip{position:static;box-shadow:none}
 /* Small phones: links get their own row under the wordmark, so no font can push them off screen. */
 @media(max-width:560px){header{flex-wrap:wrap;row-gap:8px;padding-block:16px}header nav{width:100%;justify-content:space-between;gap:12px;font-size:15px}.brand{font-size:26px}#theme{width:36px;height:36px}}
+
+/* Type system, applied last so it wins over earlier rules. */
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.012em}
+h1{font-size:clamp(54px,8.4vw,104px);line-height:.98}
+h1 em{font-style:italic}
+h2,section.band h2{font-size:clamp(32px,4vw,44px);line-height:1.05;letter-spacing:-.01em}
+h3,.door h3,.chapter h3{font-size:25px;line-height:1.15;letter-spacing:-.005em}
+.land-hero .hero-lab h2{font-size:30px}
+.lab h3{font-size:28px}
+.intro{font-size:19px;line-height:1.6}
+.eyebrow{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.14em}
+.fine{font-family:var(--sans);font-size:13.5px;line-height:1.55;color:var(--muted)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:750;font-size:30px;letter-spacing:-.065em;text-decoration:none}
+.brand svg{width:30px;height:30px;margin:0;flex:none}
+.brand .tile{fill:currentColor}
+nav a{font-size:15px}
+.cta{border-radius:999px;padding:12px 22px;font-weight:500}
+.timeline b,.path b,.door .meta{font-family:var(--sans)}
+.timeline b{font-family:var(--serif);font-size:22px;font-weight:400}
+.path b{font-family:var(--serif);font-size:22px;font-weight:400}
+.method li{font-family:var(--serif);font-size:20px}
+.shortcuts b{font-family:var(--serif);font-size:20px;font-weight:400;line-height:1.2}
+.result-strip strong{font-family:var(--mono);font-weight:500;letter-spacing:-.02em}
+.graph-node .node-name{font-family:var(--sans)}
+/* The homepage headline sits in a half-width column. */
+.land-hero h1{font-size:clamp(56px,6.6vw,88px)}
+@media(max-width:560px){h1{font-size:58px}.brand{font-size:26px}.brand svg{width:26px;height:26px}}
+.land-hero{align-items:start}.land-hero>div:first-child{padding-top:36px}

@@ -1,7 +1,7 @@
 name: Pages
 # Publishes the site to GitHub Pages after every merge to main.
 # Skipped while the repository is private (Pages on a free plan needs a public repo).
-# Only the site files are published: no tests, workflows or docs.
+# Only the site files are published (pages, styles, scripts, icons, fonts): no tests, workflows or docs.
 on:
   push:
     branches: [main]
@@ -29,7 +29,8 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp *.html *.css _site/
+          cp *.html *.css *.svg *.png _site/
+          cp -r fonts _site/
           for f in *.js; do case "$f" in *.test.js) ;; *) cp "$f" _site/ ;; esac; done
           ls _site
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
