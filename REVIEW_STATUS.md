@@ -4,13 +4,13 @@ Baseline: Claude v0.6, 44.1/100, NO-GO. No new independent score is claimed. Fin
 
 | Finding | Implementation / remaining validation |
 |---|---|
-| S-01 | Rebuilt bounded retry/deadline model in v0.7; tests include breaker-only comparison, healthy baseline and recovery. Practitioner review remains. |
+| S-01 | Retry model reworked 2026-12-12: rejected requests are retried too, the queue holds two seconds of work, and an optional deadline-aware queue drops expired work. Tests check the policy ranking: small retry budget beats unbounded, breaker beats no protection, dropping expired work beats the breaker. Practitioner review remains. |
 | S-02 | Health-aware routes and cache fallback; homepage and capacity lesson share Studio solver. |
 | S-03 | Capacity can explore total failure, request bypass reasons explicit. Thin cache lesson removed from release scope. |
 | S-04 | Zero capacity preserved; tested in Chromium fixture. |
 | S-05 | One navigation shell, three lessons, one Studio. |
 | S-06 | SVG graph with effective flow widths, offline/disconnected/saturated states, named components and visible limit. Usability study pending. |
-| S-07 | Draft licenses, contribution/security/conduct files, PR/issue templates, CI. Owner licensing approval and actual CI run pending. |
+| S-07 | Licenses confirmed by the owner (MIT code, CC BY 4.0 content). Contribution, security and conduct files, PR and issue templates. CI runs on GitHub. |
 | S-08 | Capacity lesson rebuilt; unfinished cache/data/agent and duplicate Studio removed from candidate. Prior versions retained separately. |
 | S-09 | Contrast tokens, input borders, theme state, skip link, less frequent announcements; full axe and manual readers pending. |
 | S-10 | Compact sticky result strips; physical mobile and focus visibility verification pending. |
@@ -27,7 +27,9 @@ Baseline: Claude v0.6, 44.1/100, NO-GO. No new independent score is claimed. Fin
 
 ## Executed checks
 
-- Node 22: all four test files passed, including 396 builder conservation cases, 325 shared capacity scenario combinations, 54 failure-policy scenarios and request path assertions.
-- JavaScript syntax checks passed.
-- Chromium fixture: 36 successful page/viewport/theme runs (6 pages × 3 widths × 2 themes), with targeted interactions, no page errors or page-level horizontal overflow. A homepage mobile overflow was found and fixed. Local HTTP navigation is blocked by the environment (ERR_BLOCKED_BY_ADMINISTRATOR), so fixtures load HTML and inject CSS/JS directly, omitting CSP. This is not evidence of successful HTTP deployment, navigation or CSP enforcement.
-- No Safari/Firefox, physical-device, manual screen-reader, full axe, real-user or practitioner sign-off claimed. CI workflow authored but not executed on GitHub. Public release is NO-GO pending those checks and license confirmation. Private version-control baseline is ready for review.
+As of 2026-12-12, on GitHub Actions:
+
+- Node 22: all four model test files pass, including 396 builder conservation cases, 325 shared capacity scenarios, 108 failure-policy scenarios and request path assertions. JavaScript syntax checks pass.
+- Browser suite over real HTTP in Chromium, Firefox and WebKit: 36 runs each (6 pages, 3 widths, 2 themes), with targeted interactions, no page errors, no page-level horizontal overflow, and axe-core accessibility checks with no violations. Every page sets its Content Security Policy in a meta tag, and the tests run with it in place.
+
+Not yet done: physical devices, manual screen-reader testing, real users, and an independent practitioner review of the models. These are the remaining steps before a 1.0 release.

@@ -1,3 +1,9 @@
-# Proposed content licensing — pending owner approval
+# Content license
 
-Original lesson prose and educational diagrams are proposed for Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ . Attribute Systems. and link to the source and license, and indicate modifications. Code is proposed for MIT (LICENSE). Brand assets and third-party material are excluded from the proposed content grant. The owner must confirm these terms and ownership before public distribution; this development bundle does not make a public licensing commitment on the owner's behalf.
+Lesson text and educational diagrams in this repository are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+To reuse them, credit "Systems. by Amir Sohel", link to this repository and the license, and say what you changed.
+
+Code is licensed under the MIT License (see `LICENSE`).
+
+The "Systems." name and any logo are not covered by either license. Third-party material keeps its own license.

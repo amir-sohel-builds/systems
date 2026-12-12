@@ -23,8 +23,12 @@ For integration testing: `python -m pip install playwright==1.57.0`, `python -m 
 
 ## Architecture and contribution
 
-See [Architecture](docs/ARCHITECTURE.md), [Contributing](CONTRIBUTING.md), [Security](SECURITY.md) and [Review status](REVIEW_STATUS.md). The models are educational abstractions, not production forecasts. Draft code and content licensing require owner confirmation before public release.
+See [Architecture](docs/ARCHITECTURE.md), [Contributing](CONTRIBUTING.md), [Security](SECURITY.md) and [Review status](REVIEW_STATUS.md). The models are educational abstractions, not production forecasts.
+
+## License
+
+Code: MIT (`LICENSE`). Lesson text and diagrams: CC BY 4.0 (`CONTENT_LICENSE.md`).
 
 ## Release status
 
-Private release candidate 1.0.0-rc.1. Prepared for private version control and independent review, not approved for public release. No deployment workflow is included. See the review status for exact verification limits.
+Release candidate 1.0.0-rc.1. CI runs the model tests and the browser suite (Chromium, Firefox and WebKit, with axe accessibility checks) on every pull request. Once the repository is public, `.github/workflows/pages.yml` publishes the site to GitHub Pages on every merge to main. See the [review status](REVIEW_STATUS.md) for what is verified and what is not.
