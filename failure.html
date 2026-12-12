@@ -30,15 +30,15 @@
 </div>
 </div>
 <div class="controls"><label>New requests / second <output aria-live="off" id="trafficOut"></output><input id="traffic" type="range" min="100" max="1500" step="100" value="800"></label><label>Healthy capacity / second <output aria-live="off" id="capacityOut"></output><input id="capacity" type="range" min="200" max="2000" step="100" value="1000"></label><label>Retry budget / new traffic <output aria-live="off" id="retriesOut"></output><input id="retries" type="range" min="0" max="100" step="10" value="100"></label>
-</div><label class="switch"><input id="outage" type="checkbox" checked> Impair dependency during seconds 5–11</label><label class="switch"><input id="breaker" type="checkbox"> Enable circuit breaker (with recovery probes)</label><svg id="plot" viewBox="0 0 640 260" role="img" aria-label="Attempt demand and unique timely completions over thirty seconds"></svg>
-<p class="muted">Solid green: unique timely completions · dotted: attempt demand · dashed amber: baseline without retries or breaker · shaded: impairment (seconds 5–11), when enabled.</p>
+</div><label class="switch"><input id="outage" type="checkbox" checked> Impair dependency during seconds 5–11</label><label class="switch"><input id="breaker" type="checkbox"> Enable circuit breaker (with recovery probes)</label><label class="switch"><input id="dropExpired" type="checkbox"> Drop expired work (deadline-aware queue)</label><svg id="plot" viewBox="0 0 640 260" role="img" aria-label="Attempt demand and unique timely completions over thirty seconds"></svg>
+<p class="muted">Solid green: unique timely completions · dotted: attempt demand · dashed amber: baseline with no retries and no protection · shaded: impairment (seconds 5–11), when enabled.</p>
 <p id="wasted" class="muted">
 </p>
 <details><summary>Inspect numerical results</summary>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Numerical results">
 <table>
 <thead>
-<tr><th>Second</th><th>Demand</th><th>Goodput</th><th>Wasted</th><th>Queued</th><th>Breaker</th>
+<tr><th>Second</th><th>Demand</th><th>Goodput</th><th>Wasted</th><th>Dropped</th><th>Queued</th><th>Breaker</th>
 </tr>
 </thead>
 <tbody id="rows">
@@ -48,11 +48,11 @@
 </details><button id="reset">Reset experiment</button>
 </section>
 <h2>Think like an engineer.</h2>
-<p>Predict which policy recovers fastest. Try disabling the impairment to compare a healthy system. Compare the no-retry baseline with a 100% retry budget, then lower the budget and enable the breaker. In this FIFO model, clients time out while old work remains queued. Rejecting work can let that backlog drain, but also rejects fresh requests. Change capacity and traffic to see when protection helps or hurts.</p>
+<p>Predict which policy recovers fastest. Start with a 100% retry budget, then lower it to 10% and to zero. Next, turn on the breaker at 100%, then again at 10%. Last, try dropping expired work.</p><p>The queue is the trap. When the dependency slows, requests pile up and their clients give up. The server keeps working through that backlog in order, so new requests wait behind work nobody needs any more, and time out too. Retries add to the pile, so the backlog never drains. A breaker sheds load but rejects fresh requests with it, and those clients retry. Dropping work whose deadline has passed removes the backlog itself, so the system recovers the moment the dependency does.</p>
 <h2>Production trade-offs</h2>
-<p>Use bounded retry budgets, exponential backoff with jitter, deadlines and idempotency where appropriate. Circuit breakers need careful thresholds and recovery probes. Avoid retrying at every layer.</p>
+<p>Pass deadlines along with each request and skip work that has already expired. Use bounded retry budgets, exponential backoff with jitter, and idempotency where appropriate. Circuit breakers need careful thresholds and recovery probes. Avoid retrying at every layer.</p>
 <details><summary>Model assumptions</summary>
-<p>One-second steps, FIFO queue bounded to four seconds of healthy capacity, impairment to 20% during seconds 5–11. Each attempt must finish within its submission tick; old queued work still consumes capacity. Each request has a three-tick deadline and at most two retries. Only accepted timed-out requests retry next tick, bounded by a fraction of new traffic; overflow and breaker rejections fail fast. New arrivals precede retries. Breaker opens for two ticks after two ticks above 20% errors and then admits a 10%-capacity probe batch; it closes if probe errors are at most 20%. Goodput counts unique timely completions, not processed attempts. These are illustrative policy assumptions, not real service-time measurements or availability guarantees.</p>
+<p>One-second steps, FIFO queue bounded to two seconds of healthy capacity, impairment to 20% during seconds 5–11. Each attempt must finish within its submission tick; old queued work still consumes capacity. Each request has a three-tick deadline and at most two retries. Timed-out and rejected requests (queue overflow or breaker) retry next tick, bounded by a fraction of new traffic. When dropping expired work, the server discards attempts whose client has given up, at no cost. New arrivals precede retries. Breaker opens for two ticks after two ticks above 20% errors and then admits a 10%-capacity probe batch; it closes if probe errors are at most 20%. Goodput counts unique timely completions, not processed attempts. These are illustrative policy assumptions, not real service-time measurements or availability guarantees.</p>
 </details>
 <p><a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">Further reading: AWS Builders’ Library — retries and backoff</a>
 </p>
