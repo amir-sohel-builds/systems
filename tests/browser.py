@@ -10,7 +10,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ['index.html', 'request.html', 'balance.html', 'failure.html', 'builder.html', 'privacy.html']
+PAGES = ['index.html', 'foundations.html', 'practice.html', 'request.html', 'balance.html', 'failure.html', 'builder.html', 'privacy.html']
 parser = argparse.ArgumentParser()
 parser.add_argument('--browser', choices=['chromium', 'firefox', 'webkit'], default='chromium')
 parser.add_argument('--fixture', action='store_true')
@@ -27,6 +27,15 @@ def interact(page, filename):
         assert page.locator('#served').inner_text() == '2,400'
         page.locator('[data-predict=some]').click()
         assert page.locator('#lost').inner_text() == '400'
+    elif filename == 'foundations.html':
+        assert page.locator('.chapter').count() == 3
+    elif filename == 'practice.html':
+        assert page.locator('#peakOut').inner_text() == '7,639'
+        assert page.locator('#serversOut').inner_text() == '9'
+        page.locator('[data-preset=url]').click()
+        assert page.locator('#serversOut').inner_text() == '5'
+        page.locator('#users').fill('')
+        assert 'Daily active users' in page.locator('#calcError').inner_text()
     elif filename == 'balance.html':
         page.locator('[data-predict=some]').click()
         assert page.locator('#lost').inner_text() == '400'
