@@ -65,6 +65,7 @@ def interact(page, filename):
         assert '2,000 served, 400 lost' in page.locator('.flow-canvas').get_attribute('aria-label')
         page.locator('#next').click()
         assert 'health checks' in page.locator('#qPrompt').inner_text()
+        assert page.locator('#storageNote').is_hidden()
     elif filename == 'builder.html':
         assert page.locator('#lost').inner_text() == '400'
         page.locator('#componentSelect').select_option('app0')

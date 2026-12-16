@@ -9,8 +9,21 @@
     // so the fourth level needs a second visit: spacing, not repetition.
     const KEY = 'systems-drill';
     const today = new Date().toLocaleDateString('en-CA');
-    const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-    const save = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { } };
+    // A missing or unreadable record starts from zero rather than breaking the page.
+    const load = () => {
+        try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
+        catch { return {}; }
+    };
+    // Storage can be off (private windows, strict settings). The drill still
+    // works; the reader is told that progress will not be kept.
+    const save = s => {
+        try { localStorage.setItem(KEY, JSON.stringify(s)); }
+        catch (e) {
+            if (e?.name !== 'SecurityError' && e?.name !== 'QuotaExceededError') throw e;
+            const note = $('storageNote');
+            if (note) note.hidden = false;
+        }
+    };
     let state = load();
     const rec = id => (state[id] ||= { level: 0, day: '' });
 
@@ -197,7 +210,8 @@
     $('discuss').addEventListener('click', async () => {
         const item = q();
         const text = `Act as a strict Socratic tutor. Ask me one question at a time, do not give me the answer, and push back when I am right.\n\nScenario: ${item.prompt}\nCorrect answer: ${item.answer()}\nReasoning: ${item.why}\n\nQuiz me on why this is true and where it stops being true in a real system: health check delays, uneven request cost, retries.`;
-        try { await navigator.clipboard.writeText(text); $('discussNote').textContent = 'Copied. Paste it into Claude.'; }
+        // Copies only this question and its reasoning, and only on this click.
+        try { await navigator.clipboard.writeText(text); $('discussNote').textContent = 'Copied this question. Paste it into Claude.'; }
         catch { $('discussNote').textContent = 'Could not copy in this browser.'; }
     });
 
