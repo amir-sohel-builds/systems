@@ -10,7 +10,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ['index.html', 'foundations.html', 'practice.html', 'request.html', 'balance.html', 'failure.html', 'builder.html', 'privacy.html']
+PAGES = ['index.html', 'foundations.html', 'practice.html', 'request.html', 'balance.html', 'failure.html', 'builder.html', 'privacy.html', 'drill.html']
 parser = argparse.ArgumentParser()
 parser.add_argument('--browser', choices=['chromium', 'firefox', 'webkit'], default='chromium')
 parser.add_argument('--fixture', action='store_true')
@@ -52,6 +52,20 @@ def interact(page, filename):
         assert page.locator('#totalGoodput').inner_text() == '20,200'
         page.locator('#outage').uncheck()
         assert page.locator('#totalGoodput').inner_text() == '24,000'
+    elif filename == 'drill.html':
+        assert page.locator('#skillMap li').count() == 4
+        page.locator('#mainAnswer input').fill('800')
+        page.locator('#mainAnswer input').press('Enter')
+        assert 'Smaller question' in page.locator('#feedback').inner_text()
+        page.locator('#thread input').fill('2')
+        page.locator('#thread input').press('Enter')
+        page.locator('#mainAnswer input').fill('400')
+        page.locator('#mainAnswer input').press('Enter')
+        assert page.locator('#feedback').inner_text().startswith('Right.')
+        assert '2,000 served, 400 lost' in page.locator('.flow-canvas').get_attribute('aria-label')
+        page.locator('#next').click()
+        assert 'health checks' in page.locator('#qPrompt').inner_text()
+        assert page.locator('#storageNote').is_hidden()
     elif filename == 'builder.html':
         assert page.locator('#lost').inner_text() == '400'
         page.locator('#componentSelect').select_option('app0')
